@@ -134,6 +134,23 @@ nav a {
 }
 nav a:hover { color: var(--ink); background: var(--soft); text-decoration: none; }
 nav a.current { color: var(--accent); background: var(--accent-soft); }
+.lang-toggle {
+  display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 9px; flex-shrink: 0; margin-left: 6px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2);
+  font-size: 13px; font-weight: 650; letter-spacing: .3px; line-height: 1;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.lang-toggle:hover { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+.lang-toggle span[lang="en"] { display: none; }
+:root[lang="zh-CN"] .lang-toggle span[lang="en"] { display: inline; }
+:root[lang="zh-CN"] .lang-toggle span[lang="zh-CN"] { display: none; }
+.lang-toggle + .theme-toggle { margin-left: -16px; }
+:root[lang="zh-CN"] {
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+:root[lang="zh-CN"] body { line-height: 1.85; }
+:root[lang="zh-CN"] .about-section h2 em { font-style: normal; }
+:root[lang="zh-CN"] .eyebrow { letter-spacing: 3px; }
 .theme-toggle {
   display: inline-grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0;
   border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted);
@@ -380,6 +397,8 @@ footer a { margin-left: auto; }
   .header-inner { height: auto; min-height: 60px; padding: 0 18px; flex-wrap: wrap; gap: 0; justify-content: space-between; }
   .brand { padding: 11px 0; }
   .theme-toggle { order: 2; width: 34px; height: 34px; }
+  .lang-toggle { order: 2; height: 34px; min-width: 34px; margin-left: auto; margin-right: 8px; }
+  .lang-toggle + .theme-toggle { margin-left: 0; }
   nav { order: 3; flex-basis: 100%; justify-content: flex-start; gap: 2px; overflow-x: auto; margin: 0 -6px; padding-bottom: 8px; scrollbar-width: none; }
   nav::-webkit-scrollbar { display: none; }
   nav a { font-size: 13px; white-space: nowrap; padding: 4px 10px; }

@@ -1,9 +1,35 @@
 (() => {
   'use strict';
   let filter = 'all';
+  const root = document.documentElement;
   const papers = window.PUBLICATIONS || [];
   const paperList = document.getElementById('publication-list');
   const search = document.getElementById('paper-search');
+  const ZH = window.I18N_ZH || {};
+  let lang = root.lang === 'zh-CN' && window.I18N_ZH ? 'zh' : 'en';
+
+  // English UI strings for dynamically rendered parts; Chinese ones live in i18n.js.
+  const EN = {
+    'meta.title': 'Yu Wang · Academic Homepage',
+    'ui.group.lead': 'First-author & Advisor-led Second-author Papers',
+    'ui.group.coauthored': 'Co-authored Publications',
+    'ui.works': n => `${n} ${n === 1 ? 'work' : 'works'}`,
+    'ui.showing': (shown, total) => `Showing ${shown} of ${total} works`,
+    'ui.empty': 'No matching papers. Try another keyword or filter.',
+    'ui.paper': 'Paper ↗',
+    'ui.code': 'Code ↗',
+    'ui.firstAuthor': 'FIRST AUTHOR',
+    'ui.advisorFirst': 'SECOND AUTHOR · ADVISOR FIRST',
+    'ui.scholarUpdated': date => `Google Scholar · Updated ${date}`,
+    'ui.toggleTheme': 'Toggle dark mode',
+    'ui.toggleLang': '切换到中文',
+    'ui.backToTop': 'Back to top'
+  };
+  const t = (key, ...args) => {
+    const value = (lang === 'zh' && key in ZH) ? ZH[key] : EN[key];
+    return typeof value === 'function' ? value(...args) : value;
+  };
+
   const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const scholarURL = paper => paper.scholar
     ? 'https://scholar.google.com.hk/citations?view_op=view_citation&user=3ZhIpB0AAAAJ&citation_for_view=3ZhIpB0AAAAJ:' + encodeURIComponent(paper.scholar)
@@ -24,8 +50,8 @@
   const isAdvisorFirstSecond = paper => paper.advisorFirst && paper.second;
   const isLead = paper => paper.first || isAdvisorFirstSecond(paper);
   const groups = [
-    {id: 'lead', title: 'First-author & Advisor-led Second-author Papers', includes: isLead},
-    {id: 'coauthored', title: 'Co-authored Publications', includes: paper => !isLead(paper)}
+    {id: 'lead', titleKey: 'ui.group.lead', includes: isLead},
+    {id: 'coauthored', titleKey: 'ui.group.coauthored', includes: paper => !isLead(paper)}
   ];
   function renderPapers() {
     const query = search.value.trim().toLocaleLowerCase();
@@ -49,18 +75,18 @@
       const titleURL = paper.paper || scholarURL(paper);
       return `${yearHeading}<article class="paper ${paper.status}${isLead(paper) ? ' lead' : ''}" id="paper-${paper.id}">
         <div class="paper-venue"><span class="venue-badge">${escape(paper.venue)}</span><span class="paper-year">${paper.year}</span></div>
-        <div><h5 class="paper-title">${link(titleURL, escape(paper.title))}</h5><p class="authors">${authors}</p>
-          <p class="publication-venue">${escape(paper.publication)} · ${paper.year}${rankingBadge(paper)}</p>
-          <div class="paper-links">${paper.paper ? link(paper.paper, 'Paper ↗') : ''}
-            ${paper.code ? link(paper.code, 'Code ↗') : ''}
+        <div><h5 class="paper-title" lang="en">${link(titleURL, escape(paper.title))}</h5><p class="authors" lang="en">${authors}</p>
+          <p class="publication-venue"><span lang="en">${escape(paper.publication)}</span> · ${paper.year}${rankingBadge(paper)}</p>
+          <div class="paper-links">${paper.paper ? link(paper.paper, t('ui.paper')) : ''}
+            ${paper.code ? link(paper.code, t('ui.code')) : ''}
             ${link(scholarURL(paper), 'Scholar ↗')}
-            ${paper.first ? '<span class="first-label">FIRST AUTHOR</span>' : isAdvisorFirstSecond(paper) ? '<span class="first-label">SECOND AUTHOR · ADVISOR FIRST</span>' : ''}
+            ${paper.first ? `<span class="first-label">${t('ui.firstAuthor')}</span>` : isAdvisorFirstSecond(paper) ? `<span class="first-label">${t('ui.advisorFirst')}</span>` : ''}
           </div>
         </div></article>`;
       }).join('');
-      return `<div class="publication-group" id="group-${group.id}" aria-labelledby="heading-${group.id}"><h3 class="publication-group-heading" id="heading-${group.id}">${group.title}<span>${groupPapers.length} ${groupPapers.length === 1 ? 'work' : 'works'}</span></h3>${articles}</div>`;
-    }).join('') || '<p class="empty-state">No matching papers. Try another keyword or filter.</p>';
-    document.getElementById('result-count').textContent = `Showing ${matches.length} of ${papers.length} works`;
+      return `<div class="publication-group" id="group-${group.id}" aria-labelledby="heading-${group.id}"><h3 class="publication-group-heading" id="heading-${group.id}">${t(group.titleKey)}<span>${t('ui.works', groupPapers.length)}</span></h3>${articles}</div>`;
+    }).join('') || `<p class="empty-state">${t('ui.empty')}</p>`;
+    document.getElementById('result-count').textContent = t('ui.showing', matches.length, papers.length);
   }
   document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
     filter = button.dataset.filter;
@@ -84,15 +110,19 @@
   }
   let ticking = false;
   const stats = window.SCHOLAR_STATS;
-  if (stats && Number.isSafeInteger(stats.citations) && stats.citations >= 0 &&
+  const validStats = stats && Number.isSafeInteger(stats.citations) && stats.citations >= 0 &&
       Number.isSafeInteger(stats.hIndex) && stats.hIndex >= 0 && stats.hIndex <= stats.citations &&
-      Number.isFinite(Date.parse(stats.updatedAt))) {
+      Number.isFinite(Date.parse(stats.updatedAt));
+  const metricsNote = document.getElementById('metrics-note');
+  const metricsNoteDefault = metricsNote.textContent;
+  function renderStats() {
+    if (!validStats) { metricsNote.textContent = metricsNoteDefault; return; }
     document.getElementById('citation-count').textContent = stats.citations.toLocaleString('en-US');
     document.getElementById('h-index').textContent = stats.hIndex;
-    const date = new Date(stats.updatedAt).toLocaleDateString('en-US', {
-      year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Asia/Shanghai'
+    const date = new Date(stats.updatedAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', {
+      year: 'numeric', month: lang === 'zh' ? 'long' : 'short', day: 'numeric', timeZone: 'Asia/Shanghai'
     });
-    document.getElementById('metrics-note').textContent = `Google Scholar · Updated ${date}`;
+    metricsNote.textContent = t('ui.scholarUpdated', date);
   }
   document.getElementById('works-count').textContent = papers.length;
   const masthead = document.querySelector('.masthead');
@@ -104,7 +134,6 @@
   }
   window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { updateNav(); updateChrome(); ticking = false; }); ticking = true; } }, {passive:true});
 
-  const root = document.documentElement;
   const themeToggle = document.getElementById('theme-toggle');
   const themeColor = theme => theme === 'dark' ? '#191917' : '#faf9f5';
   function applyTheme(theme, persist) {
@@ -116,6 +145,37 @@
   applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
   if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
 
+  // Language switch: English lives in the HTML, Chinese in i18n.js (window.I18N_ZH).
+  const langToggle = document.getElementById('lang-toggle');
+  const translatable = [...document.querySelectorAll('[data-i18n]')];
+  translatable.forEach(el => { el.dataset.en = el.innerHTML; });
+  const placeholders = [...document.querySelectorAll('[data-i18n-placeholder]')];
+  placeholders.forEach(el => { el.dataset.enPlaceholder = el.placeholder; });
+  function applyLanguage(next, persist) {
+    lang = next === 'zh' && window.I18N_ZH ? 'zh' : 'en';
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    translatable.forEach(el => {
+      const zh = ZH[el.dataset.i18n];
+      el.innerHTML = lang === 'zh' && typeof zh === 'string' ? zh : el.dataset.en;
+    });
+    placeholders.forEach(el => {
+      const zh = ZH[el.dataset.i18nPlaceholder];
+      el.placeholder = lang === 'zh' && zh ? zh : el.dataset.enPlaceholder;
+      el.setAttribute('aria-label', el.placeholder.replace('…', ''));
+    });
+    document.title = t('meta.title');
+    if (themeToggle) { themeToggle.title = t('ui.toggleTheme'); themeToggle.setAttribute('aria-label', t('ui.toggleTheme')); }
+    if (langToggle) { langToggle.title = t('ui.toggleLang'); langToggle.setAttribute('aria-label', t('ui.toggleLang')); }
+    if (toTop) toTop.setAttribute('aria-label', t('ui.backToTop'));
+    renderPapers();
+    renderStats();
+    if (persist) { try { localStorage.setItem('lang', lang); } catch (error) { /* storage unavailable */ } }
+  }
+  if (langToggle) {
+    if (!window.I18N_ZH) langToggle.hidden = true;
+    langToggle.addEventListener('click', () => applyLanguage(lang === 'zh' ? 'en' : 'zh', true));
+  }
+
   const revealTargets = document.querySelectorAll('main section, .profile-card');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -124,7 +184,7 @@
     revealTargets.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
   }
 
-  renderPapers();
+  applyLanguage(lang, false);
   updateNav();
   updateChrome();
 })();

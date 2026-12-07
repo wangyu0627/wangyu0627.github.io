@@ -11,25 +11,27 @@
   <meta property="og:type" content="website">
   <title>Yu Wang · Academic Homepage</title>
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.classList.add("js")})();</script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");try{if(localStorage.getItem("lang")==="zh")d.lang="zh-CN"}catch(e){}d.classList.add("js")})();</script>
   <script src="publications.js" defer></script>
   <script src="scholar-stats.js" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="i18n.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="masthead">
     <div class="header-inner">
-      <a class="brand" href="#about"><span class="brand-mark" aria-hidden="true">YW</span><span>Yu Wang</span></a>
+      <a class="brand" href="#about"><span class="brand-mark" aria-hidden="true">YW</span><span data-i18n="brand">Yu Wang</span></a>
       <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#education">Education</a>
-        <a href="#honors">Honors</a>
-        <a href="#service">Service</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#news" data-i18n="nav.news">News</a>
+        <a href="#publications" data-i18n="nav.publications">Publications</a>
+        <a href="#education" data-i18n="nav.education">Education</a>
+        <a href="#honors" data-i18n="nav.honors">Honors</a>
+        <a href="#service" data-i18n="nav.service">Service</a>
       </nav>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="切换到中文" title="切换到中文"><span lang="zh-CN">中</span><span lang="en">EN</span></button>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon-moon" aria-hidden="true"><use href="#icon-moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="#icon-sun"/></svg></button>
     </div>
   </header>
@@ -38,21 +40,21 @@
       <div class="profile-card">
       <div class="portrait-wrap"><img class="portrait" src="assets/portrait.jpg" alt="Yu Wang" width="184" height="214" fetchpriority="high"></div>
       <div class="profile-details">
-        <h1>Yu Wang</h1>
-        <p class="role">Ph.D. Student</p>
-        <p class="affiliation">Hefei University of Technology</p>
-        <p class="visiting">Visiting Student · National University of Singapore</p>
-        <p class="location"><svg aria-hidden="true"><use href="#icon-pin"/></svg><span>Singapore · Hefei, China</span></p>
+        <h1 data-i18n="profile.name">Yu Wang</h1>
+        <p class="role" data-i18n="profile.role">Ph.D. Student</p>
+        <p class="affiliation" data-i18n="profile.affiliation">Hefei University of Technology</p>
+        <p class="visiting" data-i18n="profile.visiting">Visiting Student · National University of Singapore</p>
+        <p class="location"><svg aria-hidden="true"><use href="#icon-pin"/></svg><span data-i18n="profile.location">Singapore · Hefei, China</span></p>
         <div class="profile-links">
-          <a href="mailto:wangyu20001162@gmail.com"><svg aria-hidden="true"><use href="#icon-mail"/></svg><span>Email</span><span class="arrow">↗</span></a>
-          <a href="https://scholar.google.com.hk/citations?user=3ZhIpB0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-scholar"/></svg>Google Scholar<span class="arrow">↗</span></a>
+          <a href="mailto:wangyu20001162@gmail.com"><svg aria-hidden="true"><use href="#icon-mail"/></svg><span data-i18n="link.email">Email</span><span class="arrow">↗</span></a>
+          <a href="https://scholar.google.com.hk/citations?user=3ZhIpB0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-scholar"/></svg><span data-i18n="link.scholar">Google Scholar</span><span class="arrow">↗</span></a>
           <a href="https://github.com/wangyu0627" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-code"/></svg>GitHub<span class="arrow">↗</span></a>
           <a href="https://orcid.org/0009-0008-6272-8714" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-id"/></svg>ORCID<span class="arrow">↗</span></a>
         </div>
         <div class="metrics" aria-label="Google Scholar statistics">
-          <div><strong id="citation-count">268</strong><span>Citations</span></div>
-          <div><strong id="h-index">8</strong><span>h-index</span></div>
-          <div><strong id="works-count">15</strong><span>Works</span></div>
+          <div><strong id="citation-count">268</strong><span data-i18n="metric.citations">Citations</span></div>
+          <div><strong id="h-index">8</strong><span data-i18n="metric.hindex">h-index</span></div>
+          <div><strong id="works-count">15</strong><span data-i18n="metric.works">Works</span></div>
         </div>
         <p id="metrics-note" class="metrics-note">Google Scholar · Oct. 17, 2026</p>
       </div>
@@ -60,72 +62,72 @@
     </aside>
     <main id="main">
       <section id="about" class="about-section">
-        <p class="eyebrow">PERSONAL ACADEMIC HOMEPAGE</p>
-        <h2>Hi, I’m <em>Yu Wang</em>.</h2>
-        <p class="intro-text">I am a Ph.D. student in Computer Science and Technology at <a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener noreferrer">Hefei University of Technology</a>, advised by <a href="https://le-wu.com/" target="_blank" rel="noopener noreferrer">Prof. Le Wu</a>. Previously, I received my master's degree from Anhui University in 2025, advised by <a href="https://bigdata.ahu.edu.cn/" target="_blank" rel="noopener noreferrer">Prof. Yiwen Zhang</a> and <a href="https://leisangcs.github.io/" target="_blank" rel="noopener noreferrer">Assoc. Prof. Lei Sang</a>. I am currently a visiting student at the <a href="https://nus.edu.sg/" target="_blank" rel="noopener noreferrer">National University of Singapore</a>, working with <a href="https://yimutianyang.github.io/" target="_blank" rel="noopener noreferrer">Dr. Yonghui Yang</a> and <a href="https://www.chuatatseng.com/" target="_blank" rel="noopener noreferrer">Prof. Tat-Seng Chua</a>.</p>
+        <p class="eyebrow" data-i18n="about.eyebrow">PERSONAL ACADEMIC HOMEPAGE</p>
+        <h2 data-i18n="about.title">Hi, I’m <em>Yu Wang</em>.</h2>
+        <p class="intro-text" data-i18n="about.intro">I am a Ph.D. student in Computer Science and Technology at <a href="https://www.hfut.edu.cn/" target="_blank" rel="noopener noreferrer">Hefei University of Technology</a>, advised by <a href="https://le-wu.com/" target="_blank" rel="noopener noreferrer">Prof. Le Wu</a>. Previously, I received my master's degree from Anhui University in 2025, advised by <a href="https://bigdata.ahu.edu.cn/" target="_blank" rel="noopener noreferrer">Prof. Yiwen Zhang</a> and <a href="https://leisangcs.github.io/" target="_blank" rel="noopener noreferrer">Assoc. Prof. Lei Sang</a>. I am currently a visiting student at the <a href="https://nus.edu.sg/" target="_blank" rel="noopener noreferrer">National University of Singapore</a>, working with <a href="https://yimutianyang.github.io/" target="_blank" rel="noopener noreferrer">Dr. Yonghui Yang</a> and <a href="https://www.chuatatseng.com/" target="_blank" rel="noopener noreferrer">Prof. Tat-Seng Chua</a>.</p>
         
-        <p>My research focuses on <strong>recommender systems</strong> and <strong>large language models</strong>. I study user behavior, intent, and multimodal preferences to build generative recommenders with stronger generalization and reasoning capabilities.</p>
+        <p data-i18n="about.research">My research focuses on <strong>recommender systems</strong> and <strong>large language models</strong>. I study user behavior, intent, and multimodal preferences to build generative recommenders with stronger generalization and reasoning capabilities.</p>
         
         <div class="research-interests">
-          <h3>Research interests</h3>
+          <h3 data-i18n="about.interests">Research interests</h3>
           <ul>
-            <li><span class="interest-number">01</span><div><strong>Generative recommendation</strong><span>Aligning language and collaborative spaces; understanding data, models, and tasks.</span></div></li>
-            <li><span class="interest-number">02</span><div><strong>LLMs for recommendation</strong><span>Sequential and multimodal recommendation, user intent modeling, and reasoning.</span></div></li>
+            <li><span class="interest-number">01</span><div><strong data-i18n="interest.1.title">Generative recommendation</strong><span data-i18n="interest.1.text">Aligning language and collaborative spaces; understanding data, models, and tasks.</span></div></li>
+            <li><span class="interest-number">02</span><div><strong data-i18n="interest.2.title">LLMs for recommendation</strong><span data-i18n="interest.2.text">Sequential and multimodal recommendation, user intent modeling, and reasoning.</span></div></li>
           </ul>
         </div>
-        <p class="contact-line">For research inquiries, please reach me at <a href="mailto:wangyu20001162@gmail.com">wangyu20001162@gmail.com</a>.</p>
+        <p class="contact-line" data-i18n="about.contact">For research inquiries, please reach me at <a href="mailto:wangyu20001162@gmail.com">wangyu20001162@gmail.com</a>.</p>
         
       </section>
       <section id="news">
-        <div class="section-heading"><h2>News</h2><span class="section-caption">Recent highlights</span></div>
+        <div class="section-heading"><h2 data-i18n="news.title">News</h2><span class="section-caption" data-i18n="news.caption">Recent highlights</span></div>
         <ul class="news-list">
-          <li><time>2026</time><p>Our team ranked <strong>22 / 1,873</strong> in the academic track of the TAAC–KDD Cup Tencent Uni-Rec Challenge.</p></li>
-          <li><time>2026</time><p><a href="https://arxiv.org/abs/2511.18740" target="_blank" rel="noopener noreferrer">HaNoRec</a> accepted at <strong>SIGIR 2026</strong>; co-authored work <a href="https://arxiv.org/abs/2512.00679" target="_blank" rel="noopener noreferrer">ProEx</a> at <strong>KDD 2026</strong>, and VC-Soup at <strong>WWW 2026</strong>.</p></li>
-          <li><time>2026.03</time><p>Released <a href="https://arxiv.org/abs/2603.06243" target="_blank" rel="noopener noreferrer">MLLMRec-R1</a>, a preprint on reasoning for multimodal sequential recommendation.</p></li>
+          <li><time>2026</time><p data-i18n="news.1">Our team ranked <strong>22 / 1,873</strong> in the academic track of the TAAC–KDD Cup Tencent Uni-Rec Challenge.</p></li>
+          <li><time>2026</time><p data-i18n="news.2"><a href="https://arxiv.org/abs/2511.18740" target="_blank" rel="noopener noreferrer">HaNoRec</a> accepted at <strong>SIGIR 2026</strong>; co-authored work <a href="https://arxiv.org/abs/2512.00679" target="_blank" rel="noopener noreferrer">ProEx</a> at <strong>KDD 2026</strong>, and VC-Soup at <strong>WWW 2026</strong>.</p></li>
+          <li><time>2026.03</time><p data-i18n="news.3">Released <a href="https://arxiv.org/abs/2603.06243" target="_blank" rel="noopener noreferrer">MLLMRec-R1</a>, a preprint on reasoning for multimodal sequential recommendation.</p></li>
         </ul>
       </section>
       <section id="publications">
-        <div class="section-heading"><h2>Publications</h2><a class="section-caption" href="https://scholar.google.com.hk/citations?user=3ZhIpB0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Full list on Google Scholar ↗</a></div>
-        <p class="publication-note">The first group includes my first-authored papers and papers where I am second author and an advisor is first author. Years and preprint status are retained.</p>
+        <div class="section-heading"><h2 data-i18n="pub.title">Publications</h2><a class="section-caption" href="https://scholar.google.com.hk/citations?user=3ZhIpB0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><span data-i18n="pub.scholar">Full list on Google Scholar ↗</span></a></div>
+        <p class="publication-note" data-i18n="pub.note">The first group includes my first-authored papers and papers where I am second author and an advisor is first author. Years and preprint status are retained.</p>
         <div class="publication-tools">
           <div class="filters" role="group" aria-label="Filter publications">
-            <button type="button" data-filter="all" class="active" aria-pressed="true">All</button>
-            <button type="button" data-filter="lead" aria-pressed="false">First / Advisor-led Second</button>
-            <button type="button" data-filter="coauthored" aria-pressed="false">Co-authored</button>
-            <button type="button" data-filter="published" aria-pressed="false">Published</button>
-            <button type="button" data-filter="preprint" aria-pressed="false">Preprints</button>
+            <button type="button" data-filter="all" data-i18n="filter.all" class="active" aria-pressed="true">All</button>
+            <button type="button" data-filter="lead" data-i18n="filter.lead" aria-pressed="false">First / Advisor-led Second</button>
+            <button type="button" data-filter="coauthored" data-i18n="filter.coauthored" aria-pressed="false">Co-authored</button>
+            <button type="button" data-filter="published" data-i18n="filter.published" aria-pressed="false">Published</button>
+            <button type="button" data-filter="preprint" data-i18n="filter.preprint" aria-pressed="false">Preprints</button>
           </div>
-          <label class="search-box"><svg aria-hidden="true"><use href="#icon-search"/></svg><input id="paper-search" type="search" placeholder="Search papers…" aria-label="Search papers" autocomplete="off"></label>
+          <label class="search-box"><svg aria-hidden="true"><use href="#icon-search"/></svg><input id="paper-search" type="search" placeholder="Search papers…" data-i18n-placeholder="pub.search" aria-label="Search papers" autocomplete="off"></label>
         </div>
-        <p class="ranking-note">Rankings: CCF 2026 (A/B preferred) · CAS 2025 (major category).</p>
+        <p class="ranking-note" data-i18n="pub.ranking">Rankings: CCF 2026 (A/B preferred) · CAS 2025 (major category).</p>
         <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
         <div id="publication-list"></div>
         <noscript><p>To view the interactive publication list, enable JavaScript or <a href="https://scholar.google.com.hk/citations?user=3ZhIpB0AAAAJ">visit Google Scholar</a>.</p></noscript>
       </section>
       <section id="education">
-        <div class="section-heading"><h2>Education</h2></div>
+        <div class="section-heading"><h2 data-i18n="edu.title">Education</h2></div>
         <div class="education-list">
-          <article class="current"><div class="education-time">2026.10 — Present</div><div><h3>National University of Singapore</h3><p><strong>Visiting student</strong> · School of Computing</p><p class="muted">Hosts: <a href="https://yimutianyang.github.io/" target="_blank" rel="noopener noreferrer">Dr. Yonghui Yang</a> &amp; <a href="https://www.chuatatseng.com/" target="_blank" rel="noopener noreferrer">Prof. Tat-Seng Chua</a></p></div></article>
-          <article><div class="education-time">2025.09 — Present</div><div><h3>Hefei University of Technology</h3><p><strong>Ph.D. student</strong> · Computer Science and Technology</p><p class="muted">Advisor: <a href="https://le-wu.com/" target="_blank" rel="noopener noreferrer">Prof. Le Wu</a></p></div></article>
-          <article><div class="education-time">2022.09 — 2025.07</div><div><h3>Anhui University</h3><p><strong>Master’s degree</strong> · Computer Science and Technology</p><p class="muted">Advisors: <a href="https://bigdata.ahu.edu.cn/" target="_blank" rel="noopener noreferrer">Prof. Yiwen Zhang</a> &amp; <a href="https://leisangcs.github.io/" target="_blank" rel="noopener noreferrer">Assoc. Prof. Lei Sang</a></p></div></article>
+          <article class="current"><div class="education-time" data-i18n="edu.nus.time">2026.10 — Present</div><div><h3 data-i18n="edu.nus.name">National University of Singapore</h3><p data-i18n="edu.nus.degree"><strong>Visiting student</strong> · School of Computing</p><p class="muted" data-i18n="edu.nus.advisor">Hosts: <a href="https://yimutianyang.github.io/" target="_blank" rel="noopener noreferrer">Dr. Yonghui Yang</a> &amp; <a href="https://www.chuatatseng.com/" target="_blank" rel="noopener noreferrer">Prof. Tat-Seng Chua</a></p></div></article>
+          <article><div class="education-time" data-i18n="edu.hfut.time">2025.09 — Present</div><div><h3 data-i18n="edu.hfut.name">Hefei University of Technology</h3><p data-i18n="edu.hfut.degree"><strong>Ph.D. student</strong> · Computer Science and Technology</p><p class="muted" data-i18n="edu.hfut.advisor">Advisor: <a href="https://le-wu.com/" target="_blank" rel="noopener noreferrer">Prof. Le Wu</a></p></div></article>
+          <article><div class="education-time">2022.09 — 2025.07</div><div><h3 data-i18n="edu.ahu.name">Anhui University</h3><p data-i18n="edu.ahu.degree"><strong>Master’s degree</strong> · Computer Science and Technology</p><p class="muted" data-i18n="edu.ahu.advisor">Advisors: <a href="https://bigdata.ahu.edu.cn/" target="_blank" rel="noopener noreferrer">Prof. Yiwen Zhang</a> &amp; <a href="https://leisangcs.github.io/" target="_blank" rel="noopener noreferrer">Assoc. Prof. Lei Sang</a></p></div></article>
         </div>
       </section>
       <section id="honors">
-        <div class="section-heading"><h2>Honors & Awards</h2></div>
+        <div class="section-heading"><h2 data-i18n="honors.title">Honors & Awards</h2></div>
         <ul class="award-list">
-          <li><time>2026</time><span><strong>22nd / 1,873</strong> · TAAC–KDD Cup Tencent Uni-Rec Challenge, academic track</span></li>
-          <li><time>2025</time><span><strong>Outstanding Master’s Thesis</strong> · Anhui Provincial Computer Society</span></li>
-          <li><time>2025</time><span><strong>Outstanding Graduate of Anhui Province</strong> · <strong>Top 2%</strong></span></li>
-          <li><time>2023</time><span>Outstanding Master’s Thesis Cultivation Program</span></li>
+          <li><time>2026</time><span data-i18n="honor.1"><strong>22nd / 1,873</strong> · TAAC–KDD Cup Tencent Uni-Rec Challenge, academic track</span></li>
+          <li><time>2025</time><span data-i18n="honor.2"><strong>Outstanding Master’s Thesis</strong> · Anhui Provincial Computer Society</span></li>
+          <li><time>2025</time><span data-i18n="honor.3"><strong>Outstanding Graduate of Anhui Province</strong> · <strong>Top 2%</strong></span></li>
+          <li><time>2023</time><span data-i18n="honor.4">Outstanding Master’s Thesis Cultivation Program</span></li>
         </ul>
       </section>
       <section id="service">
-        <div class="section-heading"><h2>Academic Service</h2></div>
-        <p>Reviewer for international conferences and journals:</p>
+        <div class="section-heading"><h2 data-i18n="service.title">Academic Service</h2></div>
+        <p data-i18n="service.reviewer">Reviewer for international conferences and journals:</p>
         <div class="venue-list"><span>SIGIR</span><span>KDD</span><span>WWW</span><span>TOIS</span><span>TNNLS</span><span>TBD</span><span>TKDD</span><span>KBS</span><span>ESWA</span></div>
-        <p>I have participated in national research projects, including projects supported by the National Natural Science Foundation of China (NSFC), and presented research at academic conferences.</p>
+        <p data-i18n="service.projects">I have participated in national research projects, including projects supported by the National Natural Science Foundation of China (NSFC), and presented research at academic conferences.</p>
       </section>
-      <footer><span>© 2026 Yu Wang</span><span>Last updated: December 2026</span><a href="#about">Back to top ↑</a></footer>
+      <footer><span data-i18n="footer.copyright">© 2026 Yu Wang</span><span data-i18n="footer.updated">Last updated: December 2026</span><a href="#about" data-i18n="footer.top">Back to top ↑</a></footer>
     </main>
   </div>
   <a class="to-top" id="to-top" href="#about" aria-label="Back to top"><svg aria-hidden="true"><use href="#icon-up"/></svg></a>
