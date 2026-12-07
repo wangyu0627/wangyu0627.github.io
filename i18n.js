@@ -26,7 +26,7 @@
     'profile.role': '博士研究生',
     'profile.affiliation': '合肥工业大学',
     'profile.visiting': '访问博士生 · 新加坡国立大学',
-    'profile.location': '新加坡 · 中国合肥',
+    'profile.location': '新加坡',
     'link.email': '邮箱',
     'link.scholar': '谷歌学术',
     'metric.citations': '引用',
