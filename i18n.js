@@ -23,7 +23,7 @@
     'nav.service': '服务',
 
     'profile.name': '汪宇',
-    'profile.role': '博士研究生',
+    'profile.role': '博士二年级',
     'profile.affiliation': '合肥工业大学',
     'profile.visiting': '访问博士生 · 新加坡国立大学',
     'profile.location': '新加坡',
@@ -35,7 +35,7 @@
 
     'about.eyebrow': '个人学术主页',
     'about.title': '你好，我是<em>汪宇</em>。',
-    'about.intro': `我是${hfut}计算机科学与技术专业博士研究生，导师为${leWu}。2025 年于安徽大学获得硕士学位，导师为${yiwenZhang}和${leiSang}。目前在${nus}访问，合作导师为${yonghuiYang}和${chua}。`,
+    'about.intro': `我是${hfut}计算机科学与技术专业的博士二年级学生，导师为${leWu}。2025 年于安徽大学获得硕士学位，导师为${yiwenZhang}和${leiSang}。目前在${nus}访问，合作导师为${yonghuiYang}和${chua}。`,
     'about.research': '我的研究聚焦于<strong>推荐系统</strong>与<strong>大语言模型</strong>，重点探索如何建模用户行为、兴趣意图与多模态偏好，并将其用于构建更具泛化性和推理能力的生成式推荐模型。',
     'about.interests': '研究方向',
     'interest.1.title': '生成式推荐',
