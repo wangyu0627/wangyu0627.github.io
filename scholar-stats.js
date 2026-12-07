@@ -2,5 +2,5 @@
 window.SCHOLAR_STATS = {
   "citations": 312,
   "hIndex": 9,
-  "updatedAt": "2026-12-07T12:19:13.675Z"
+  "updatedAt": "2026-12-07T13:13:15.599Z"
 };
