@@ -5,7 +5,7 @@
   const ext = (url, text) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   const hfut = ext('https://www.hfut.edu.cn/', '合肥工业大学');
   const leWu = ext('https://le-wu.com/', '吴乐教授');
-  const yiwenZhang = ext('https://bigdata.ahu.edu.cn/', '张以文教授');
+  const yiwenZhang = ext('https://cs.ahu.edu.cn/2021/1214/c20806a276955/page.htm', '张以文教授');
   const leiSang = ext('https://leisangcs.github.io/', '桑磊副教授');
   const nus = ext('https://nus.edu.sg/', '新加坡国立大学');
   const yonghuiYang = ext('https://yimutianyang.github.io/', '杨永晖博士');
