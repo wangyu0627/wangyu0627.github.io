@@ -19,6 +19,7 @@
     'nav.news': '动态',
     'nav.publications': '论文',
     'nav.education': '教育',
+    'nav.experience': '实习',
     'nav.honors': '荣誉',
     'nav.service': '服务',
 
@@ -73,6 +74,12 @@
     'edu.ahu.name': '安徽大学',
     'edu.ahu.degree': '<strong>硕士</strong> · 计算机科学与技术',
     'edu.ahu.advisor': `导师：${yiwenZhang}、${leiSang}`,
+
+    'exp.title': '实习经历',
+    'exp.huawei.time': '2026.11 — 至今',
+    'exp.huawei.name': '华为',
+    'exp.huawei.role': '<strong>研究实习生</strong> · 新加坡',
+    'exp.huawei.mentor': 'Mentor：Yunshan Ma',
 
     'honors.title': '荣誉奖项',
     'honor.1': '<strong>第 22 名 / 1,873</strong> · TAAC–KDD Cup 腾讯 Uni-Rec 挑战赛学术赛道',
