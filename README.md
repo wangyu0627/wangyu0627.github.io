@@ -57,11 +57,11 @@ The workflow needs permission to write the snapshot to the repository. If your r
 Local checks with Node.js 22 or newer:
 
 ```sh
-node --test tests/scholar-stats.test.mjs
+node --test tests/*.test.mjs
 node scripts/update-scholar-stats.mjs
 ```
 
-The update command requires network access to Google Scholar. Refresh `index.html` afterward to see the cached values; no local web server is required.
+The Scholar update command requires network access. Run `node scripts/render-homepage.mjs` after changing publication data or refreshing the snapshot. The generator writes the latest successful statistics and full publication list into `index.html`, including for readers without JavaScript. The deployment workflow also runs the generator when a Scholar request fails.
 
 For duplicate author names, set `selfAuthorIndex` in a publication to your zero-based author position (`1` means second author). This highlights only your name. `second: true` records second authorship; only papers also marked `advisorFirst: true` enter the advisor-led group.
 

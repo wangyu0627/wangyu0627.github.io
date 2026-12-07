@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#191917" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Yu Wang · Academic Homepage">
-  <meta property="og:description" content="Recommender systems · Large language models. Research, publications, and academic experience.">
+  <meta property="og:description" content="Recommender systems · Large language models. Research, publications, and academic experience. · Google Scholar: 312 citations, h-index 9, updated Dec 7, 2026.">
   <meta property="og:type" content="website">
   <title>Yu Wang · Academic Homepage</title>
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
@@ -16,7 +16,8 @@
   <script src="publications.js" defer></script>
   <script src="scholar-stats.js" defer></script>
   <script src="i18n.js?v=6" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <script src="render-papers.js?v=1" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -52,11 +53,11 @@
           <a href="https://orcid.org/0009-0008-6272-8714" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-id"/></svg>ORCID<span class="arrow">↗</span></a>
         </div>
         <div class="metrics" aria-label="Google Scholar statistics">
-          <div><strong id="citation-count">268</strong><span data-i18n="metric.citations">Citations</span></div>
-          <div><strong id="h-index">8</strong><span data-i18n="metric.hindex">h-index</span></div>
+          <div><strong id="citation-count">312</strong><span data-i18n="metric.citations">Citations</span></div>
+          <div><strong id="h-index">9</strong><span data-i18n="metric.hindex">h-index</span></div>
           <div><strong id="works-count">15</strong><span data-i18n="metric.works">Works</span></div>
         </div>
-        <p id="metrics-note" class="metrics-note">Google Scholar · Oct. 17, 2026</p>
+        <p id="metrics-note" class="metrics-note">Google Scholar · Updated <time datetime="2026-12-07T15:04:52.891Z">Dec 7, 2026</time></p>
       </div>
       </div>
     </aside>
@@ -89,7 +90,7 @@
       <section id="publications">
         <div class="section-heading"><h2 data-i18n="pub.title">Publications</h2><a class="section-caption" href="https://scholar.google.com.hk/citations?user=3ZhIpB0AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><span data-i18n="pub.scholar">Full list on Google Scholar ↗</span></a></div>
         <p class="publication-note" data-i18n="pub.note">The first group includes my first-authored papers and papers where I am second author and an advisor is first author. Years and preprint status are retained.</p>
-        <div class="publication-tools">
+        <div class="publication-tools" hidden>
           <div class="filters" role="group" aria-label="Filter publications">
             <button type="button" data-filter="all" data-i18n="filter.all" class="active" aria-pressed="true">All</button>
             <button type="button" data-filter="lead" data-i18n="filter.lead" aria-pressed="false">First / Advisor-led Second</button>
@@ -100,9 +101,132 @@
           <label class="search-box"><svg aria-hidden="true"><use href="#icon-search"/></svg><input id="paper-search" type="search" placeholder="Search papers…" data-i18n-placeholder="pub.search" aria-label="Search papers" autocomplete="off"></label>
         </div>
         <p class="ranking-note" data-i18n="pub.ranking">Rankings: CCF 2026 (A/B preferred) · CAS 2025 (major category).</p>
-        <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
-        <div id="publication-list"></div>
-        <noscript><p>To view the interactive publication list, enable JavaScript or <a href="https://scholar.google.com.hk/citations?user=3ZhIpB0AAAAJ">visit Google Scholar</a>.</p></noscript>
+        <p id="result-count" class="result-count" role="status" aria-live="polite">Showing 15 of 15 works</p>
+        <div id="publication-list">
+          <!-- BEGIN GENERATED PUBLICATIONS -->
+            <div class="publication-group" id="group-lead" aria-labelledby="heading-lead"><h3 class="publication-group-heading" id="heading-lead">First-author & Advisor-led Second-author Papers<span>6 works</span></h3>
+            <h4 class="year-heading">2026</h4>
+            <article class="paper published lead" id="paper-hanorec">
+                    <div class="paper-venue"><span class="venue-badge">SIGIR</span><span class="paper-year">2026</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2511.18740" target="_blank" rel="noopener noreferrer">Multimodal Large Language Models with Adaptive Preference Optimization for Sequential Recommendation</a></h5><p class="authors" lang="en"><strong>Yu Wang</strong>, Yonghui Yang, Le Wu, Yi Zhang, Fei Liu, Richang Hong</p>
+                      <p class="publication-venue"><span lang="en">The 49th International ACM SIGIR Conference on Research and Development in Information Retrieval</span> · 2026<span class="ranking-badge ranking-ccf" title="CCF 2026 · Class A">CCF-A</span></p>
+                      <div class="paper-links"><a href="https://arxiv.org/abs/2511.18740" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://github.com/wangyu0627/HaNoRec" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:mB3voiENLucC" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+                        <span class="first-label">FIRST AUTHOR</span></div>
+                    </div></article>
+            <article class="paper preprint lead" id="paper-mllmrec">
+                    <div class="paper-venue"><span class="venue-badge">arXiv</span><span class="paper-year">2026</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2603.06243" target="_blank" rel="noopener noreferrer">MLLMRec-R1: Incentivizing Reasoning Capability in Large Language Models for Multimodal Sequential Recommendation</a></h5><p class="authors" lang="en"><strong>Yu Wang</strong>, Yonghui Yang, Le Wu, Jiancan Wu, Hefei Xu, Hui Lin</p>
+                      <p class="publication-venue"><span lang="en">arXiv:2603.06243 · Preprint</span> · 2026</p>
+                      <div class="paper-links"><a href="https://arxiv.org/abs/2603.06243" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://github.com/wangyu0627/MLLMRec-R1" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:mVmsd5A6BfQC" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+                        <span class="first-label">FIRST AUTHOR</span></div>
+                    </div></article>
+            <h4 class="year-heading">2025</h4>
+            <article class="paper published lead" id="paper-irllrec">
+                    <div class="paper-venue"><span class="venue-badge">SIGIR</span><span class="paper-year">2025</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2502.03307" target="_blank" rel="noopener noreferrer">Intent Representation Learning with Large Language Model for Recommendation</a></h5><p class="authors" lang="en"><strong>Yu Wang</strong>, Lei Sang, Yi Zhang, Yiwen Zhang</p>
+                      <p class="publication-venue"><span lang="en">The 48th International ACM SIGIR Conference on Research and Development in Information Retrieval</span> · 2025<span class="ranking-badge ranking-ccf" title="CCF 2026 · Class A">CCF-A</span></p>
+                      <div class="paper-links"><a href="https://arxiv.org/abs/2502.03307" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://github.com/wangyu0627/IRLLRec" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:LkGwnXOMwfcC" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+                        <span class="first-label">FIRST AUTHOR</span></div>
+                    </div></article>
+            <article class="paper published lead" id="paper-gchgnn">
+                    <div class="paper-venue"><span class="venue-badge">TBD</span><span class="paper-year">2025</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2404.02810" target="_blank" rel="noopener noreferrer">Generative-Contrastive Heterogeneous Graph Neural Network</a></h5><p class="authors" lang="en"><strong>Yu Wang</strong>, Lei Sang, Yi Zhang, Yiwen Zhang, Xindong Wu</p>
+                      <p class="publication-venue"><span lang="en">IEEE Transactions on Big Data</span> · 2025<span class="ranking-badge ranking-cas" lang="zh-CN" title="中科院期刊分区 2025 年升级版 · 大类：计算机科学">中科院2区</span></p>
+                      <div class="paper-links"><a href="https://arxiv.org/abs/2404.02810" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://github.com/wangyu0627/GC-HGNN" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:Se3iqnhoufwC" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+                        <span class="first-label">FIRST AUTHOR</span></div>
+                    </div></article>
+            <article class="paper published lead" id="paper-ihgcl">
+                    <div class="paper-venue"><span class="venue-badge">TKDE</span><span class="paper-year">2025</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2407.17234" target="_blank" rel="noopener noreferrer">Intent-guided Heterogeneous Graph Contrastive Learning for Recommendation</a></h5><p class="authors" lang="en">Lei Sang, <strong>Yu Wang</strong>, Yi Zhang, Yiwen Zhang, Xindong Wu</p>
+                      <p class="publication-venue"><span lang="en">IEEE Transactions on Knowledge and Data Engineering</span> · 2025<span class="ranking-badge ranking-ccf" title="CCF 2026 · Class A">CCF-A</span></p>
+                      <div class="paper-links"><a href="https://arxiv.org/abs/2407.17234" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://github.com/wangyu0627/IHGCL" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:YsMSGLbcyi4C" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+                        <span class="first-label">SECOND AUTHOR · ADVISOR FIRST</span></div>
+                    </div></article>
+            <article class="paper published lead" id="paper-pretraining">
+                    <div class="paper-venue"><span class="venue-badge">TOIS</span><span class="paper-year">2025</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://dl.acm.org/doi/pdf/10.1145/3706632" target="_blank" rel="noopener noreferrer">Denoising Heterogeneous Graph Pre-training Framework for Recommendation</a></h5><p class="authors" lang="en">Lei Sang, <strong>Yu Wang</strong>, Yiwen Zhang, Xindong Wu</p>
+                      <p class="publication-venue"><span lang="en">ACM Transactions on Information Systems</span> · 2025<span class="ranking-badge ranking-ccf" title="CCF 2026 · Class A">CCF-A</span></p>
+                      <div class="paper-links"><a href="https://dl.acm.org/doi/pdf/10.1145/3706632" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://github.com/wangyu0627/DHGPF" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:5nxA0vEk-isC" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+                        <span class="first-label">SECOND AUTHOR · ADVISOR FIRST</span></div>
+                    </div></article>
+            </div>
+            <div class="publication-group" id="group-coauthored" aria-labelledby="heading-coauthored"><h3 class="publication-group-heading" id="heading-coauthored">Co-authored Publications<span>9 works</span></h3>
+            <h4 class="year-heading">2026</h4>
+            <article class="paper published" id="paper-proex">
+                    <div class="paper-venue"><span class="venue-badge">KDD</span><span class="paper-year">2026</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2512.00679" target="_blank" rel="noopener noreferrer">ProEx: A Unified Framework Leveraging Large Language Model with Profile Extrapolation for Recommendation</a></h5><p class="authors" lang="en">Yi Zhang, Yiwen Zhang, <strong>Yu Wang</strong>, Tong Chen, Hongzhi Yin</p>
+                      <p class="publication-venue"><span lang="en">The 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining</span> · 2026<span class="ranking-badge ranking-ccf" title="CCF 2026 · Class A">CCF-A</span></p>
+                      <div class="paper-links"><a href="https://arxiv.org/abs/2512.00679" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://github.com/BlueGhostYi/ProRec" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:M3ejUd6NZC8C" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            <article class="paper published" id="paper-vcsoup">
+                    <div class="paper-venue"><span class="venue-badge">WWW</span><span class="paper-year">2026</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:QIV2ME_5wuYC" target="_blank" rel="noopener noreferrer">VC-Soup: Value-Consistency Guided Multi-Value Alignment for Large Language Models</a></h5><p class="authors" lang="en">Hefei Xu, Le Wu, <strong>Yu Wang</strong>, Min Hou, Han Wu, Zhen Zhang, Meng Wang</p>
+                      <p class="publication-venue"><span lang="en">Proceedings of the ACM Web Conference</span> · 2026<span class="ranking-badge ranking-ccf" title="CCF 2026 · Class A">CCF-A</span></p>
+                      <div class="paper-links"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:QIV2ME_5wuYC" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            <article class="paper published" id="paper-survey">
+                    <div class="paper-venue"><span class="venue-badge">AI Open</span><span class="paper-year">2026</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:Zph67rFs4hoC" target="_blank" rel="noopener noreferrer">A Survey on Generative Recommendation: Data, Model, and Tasks</a></h5><p class="authors" lang="en">Min Hou, Le Wu, Yuxin Liao, Yonghui Yang, Zhen Zhang, <strong>Yu Wang</strong>, Changlong Zheng, Han Wu, Richang Hong</p>
+                      <p class="publication-venue"><span lang="en">AI Open</span> · 2026</p>
+                      <div class="paper-links"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:Zph67rFs4hoC" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            <article class="paper preprint" id="paper-memory">
+                    <div class="paper-venue"><span class="venue-badge">arXiv</span><span class="paper-year">2026</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2601.16872" target="_blank" rel="noopener noreferrer">From Atom to Community: Structured and Evolving Agent Memory for User Behavior Modeling</a></h5><p class="authors" lang="en">Yuxin Liao, Le Wu, Min Hou, <strong>Yu Wang</strong>, Han Wu, Meng Wang</p>
+                      <p class="publication-venue"><span lang="en">arXiv:2601.16872 · Preprint</span> · 2026</p>
+                      <div class="paper-links"><a href="https://arxiv.org/abs/2601.16872" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:aqlVkmm33-oC" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            <article class="paper published" id="paper-federated">
+                    <div class="paper-venue"><span class="venue-badge">TST</span><span class="paper-year">2026</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:qxL8FJ1GzNcC" target="_blank" rel="noopener noreferrer">Federated Heterogeneous Graph Contrastive Learning for Privacy-preserving Recommendation</a></h5><p class="authors" lang="en">Yuan Wang, <strong>Yu Wang</strong>, Yiwen Zhang</p>
+                      <p class="publication-venue"><span lang="en">Tsinghua Science and Technology</span> · 2026<span class="ranking-badge ranking-cas" lang="zh-CN" title="中科院期刊分区 2025 年升级版 · 大类：计算机科学">中科院2区</span></p>
+                      <div class="paper-links"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:qxL8FJ1GzNcC" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            <h4 class="year-heading">2025</h4>
+            <article class="paper published" id="paper-dmrec">
+                    <div class="paper-venue"><span class="venue-badge">SIGIR</span><span class="paper-year">2025</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://arxiv.org/abs/2504.07363" target="_blank" rel="noopener noreferrer">Towards Distribution Matching between Collaborative and Language Spaces for Generative Recommendation</a></h5><p class="authors" lang="en">Yi Zhang, Yiwen Zhang, <strong>Yu Wang</strong>, Tong Chen, Hongzhi Yin</p>
+                      <p class="publication-venue"><span lang="en">The 48th International ACM SIGIR Conference on Research and Development in Information Retrieval</span> · 2025<span class="ranking-badge ranking-ccf" title="CCF 2026 · Class A">CCF-A</span></p>
+                      <div class="paper-links"><a href="https://arxiv.org/abs/2504.07363" target="_blank" rel="noopener noreferrer">Paper ↗</a>
+                        <a href="https://github.com/BlueGhostYi/DMRec" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                        <a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:_FxGoFyzp5QC" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            <article class="paper published" id="paper-bottleneck">
+                    <div class="paper-venue"><span class="venue-badge">TOIS</span><span class="paper-year">2025</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:3fE2CSJIrl8C" target="_blank" rel="noopener noreferrer">Bottlenecked Heterogeneous Graph Contrastive Learning for Robust Recommendation</a></h5><p class="authors" lang="en">Lei Sang, Maohao Huang, <strong>Yu Wang</strong>, Yiwen Zhang, Xindong Wu</p>
+                      <p class="publication-venue"><span lang="en">ACM Transactions on Information Systems</span> · 2025<span class="ranking-badge ranking-ccf" title="CCF 2026 · Class A">CCF-A</span></p>
+                      <div class="paper-links"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:3fE2CSJIrl8C" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            <article class="paper published" id="paper-simple">
+                    <div class="paper-venue"><span class="venue-badge">TCE</span><span class="paper-year">2025</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener noreferrer">Simple Yet Effective Heterogeneous Graph Contrastive Learning for Recommendation</a></h5><p class="authors" lang="en">Lei Sang, Haiyan Zhang, <strong>Yu Wang</strong>, Yiwen Zhang</p>
+                      <p class="publication-venue"><span lang="en">IEEE Transactions on Consumer Electronics</span> · 2025<span class="ranking-badge ranking-cas" lang="zh-CN" title="中科院期刊分区 2025 年升级版 · 大类：计算机科学">中科院2区</span></p>
+                      <div class="paper-links"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:UebtZRa9Y70C" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            <article class="paper published" id="paper-masked">
+                    <div class="paper-venue"><span class="venue-badge">ASC</span><span class="paper-year">2025</span></div>
+                    <div><h5 class="paper-title" lang="en"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:8k81kl-MbHgC" target="_blank" rel="noopener noreferrer">Masked Heterogeneous Graph Attention Network for Robust Recommendation</a></h5><p class="authors" lang="en">Lei Sang, Xingwang Li, <strong>Yu Wang</strong>, Yi Zhang, Shun Lian, Yiwen Zhang</p>
+                      <p class="publication-venue"><span lang="en">Applied Soft Computing</span> · 2025<span class="ranking-badge ranking-cas" lang="zh-CN" title="中科院期刊分区 2025 年升级版 · 大类：计算机科学">中科院2区</span></p>
+                      <div class="paper-links"><a href="https://scholar.google.com.hk/citations?view_op=view_citation&amp;user=3ZhIpB0AAAAJ&amp;citation_for_view=3ZhIpB0AAAAJ:8k81kl-MbHgC" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
+                    </div></article>
+            </div>
+          <!-- END GENERATED PUBLICATIONS -->
+        </div>
       </section>
       <section id="education">
         <div class="section-heading"><h2 data-i18n="edu.title">Education</h2></div>

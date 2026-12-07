@@ -3,6 +3,8 @@
   let filter = 'all';
   const root = document.documentElement;
   const papers = window.PUBLICATIONS || [];
+  const view = window.PublicationView;
+  const canRenderPapers = Boolean(view && Array.isArray(window.PUBLICATIONS));
   const paperList = document.getElementById('publication-list');
   const search = document.getElementById('paper-search');
   const ZH = window.I18N_ZH || {};
@@ -11,83 +13,24 @@
   // English UI strings for dynamically rendered parts; Chinese ones live in i18n.js.
   const EN = {
     'meta.title': 'Yu Wang · Academic Homepage',
-    'ui.group.lead': 'First-author & Advisor-led Second-author Papers',
-    'ui.group.coauthored': 'Co-authored Publications',
-    'ui.works': n => `${n} ${n === 1 ? 'work' : 'works'}`,
     'ui.showing': (shown, total) => `Showing ${shown} of ${total} works`,
-    'ui.empty': 'No matching papers. Try another keyword or filter.',
-    'ui.paper': 'Paper ↗',
-    'ui.code': 'Code ↗',
-    'ui.firstAuthor': 'FIRST AUTHOR',
-    'ui.advisorFirst': 'SECOND AUTHOR · ADVISOR FIRST',
     'ui.scholarUpdated': date => `Google Scholar · Updated ${date}`,
     'ui.toggleTheme': 'Toggle dark mode',
     'ui.toggleLang': '切换到中文',
     'ui.backToTop': 'Back to top'
   };
   const t = (key, ...args) => {
-    const value = (lang === 'zh' && key in ZH) ? ZH[key] : EN[key];
+    const value = (lang === 'zh' && key in ZH) ? ZH[key] : EN[key] ?? view?.englishPublicationText(key, args[0]);
     return typeof value === 'function' ? value(...args) : value;
   };
 
-  const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const scholarURL = paper => paper.scholar
-    ? 'https://scholar.google.com.hk/citations?view_op=view_citation&user=3ZhIpB0AAAAJ&citation_for_view=3ZhIpB0AAAAJ:' + encodeURIComponent(paper.scholar)
-    : 'https://scholar.google.com/scholar?q=' + encodeURIComponent('"' + paper.title + '"');
-  const link = (url, label) => `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-  const rankingBadge = paper => {
-    if (paper.status !== 'published') return '';
-    const ranking = (window.VENUE_RANKINGS || {})[paper.venue];
-    if (!ranking) return '';
-    if (['A', 'B'].includes(ranking.ccf)) {
-      return `<span class="ranking-badge ranking-ccf" title="CCF ${escape(ranking.ccfYear)} · Class ${ranking.ccf}">CCF-${ranking.ccf}</span>`;
-    }
-    if (Number.isInteger(ranking.casZone) && ranking.casZone >= 1 && ranking.casZone <= 4) {
-      return `<span class="ranking-badge ranking-cas" lang="zh-CN" title="中科院期刊分区 ${escape(ranking.casYear)} 年升级版 · 大类：计算机科学">中科院${ranking.casZone}区</span>`;
-    }
-    return '';
-  };
-  const isAdvisorFirstSecond = paper => paper.advisorFirst && paper.second;
-  const isLead = paper => paper.first || isAdvisorFirstSecond(paper);
-  const groups = [
-    {id: 'lead', titleKey: 'ui.group.lead', includes: isLead},
-    {id: 'coauthored', titleKey: 'ui.group.coauthored', includes: paper => !isLead(paper)}
-  ];
   function renderPapers() {
-    const query = search.value.trim().toLocaleLowerCase();
-    const matches = papers.filter(paper =>
-      (filter === 'all' || filter === 'lead' && isLead(paper) || filter === 'coauthored' && !isLead(paper) || filter === paper.status) &&
-      (!query || [paper.title, paper.authors, paper.venue, paper.publication, paper.year, paper.id].join(' ').toLocaleLowerCase().includes(query))
-    );
-    paperList.innerHTML = groups.map(group => {
-      const groupPapers = matches.filter(group.includes).sort((a, b) => b.year - a.year);
-      if (!groupPapers.length) return '';
-      let lastYear;
-      const articles = groupPapers.map(paper => {
-      const yearHeading = lastYear !== paper.year ? `<h4 class="year-heading">${paper.year}</h4>` : '';
-      lastYear = paper.year;
-      const authors = paper.authors.split(', ').map((author, index) => {
-        const isSelf = Number.isInteger(paper.selfAuthorIndex)
-          ? index === paper.selfAuthorIndex
-          : !paper.ambiguousAuthors && ['Yu Wang', 'Y Wang'].includes(author);
-        return isSelf ? `<strong>${escape(author)}</strong>` : escape(author);
-      }).join(', ');
-      const titleURL = paper.paper || scholarURL(paper);
-      return `${yearHeading}<article class="paper ${paper.status}${isLead(paper) ? ' lead' : ''}" id="paper-${paper.id}">
-        <div class="paper-venue"><span class="venue-badge">${escape(paper.venue)}</span><span class="paper-year">${paper.year}</span></div>
-        <div><h5 class="paper-title" lang="en">${link(titleURL, escape(paper.title))}</h5><p class="authors" lang="en">${authors}</p>
-          <p class="publication-venue"><span lang="en">${escape(paper.publication)}</span> · ${paper.year}${rankingBadge(paper)}</p>
-          <div class="paper-links">${paper.paper ? link(paper.paper, t('ui.paper')) : ''}
-            ${paper.code ? link(paper.code, t('ui.code')) : ''}
-            ${link(scholarURL(paper), 'Scholar ↗')}
-            ${paper.first ? `<span class="first-label">${t('ui.firstAuthor')}</span>` : isAdvisorFirstSecond(paper) ? `<span class="first-label">${t('ui.advisorFirst')}</span>` : ''}
-          </div>
-        </div></article>`;
-      }).join('');
-      return `<div class="publication-group" id="group-${group.id}" aria-labelledby="heading-${group.id}"><h3 class="publication-group-heading" id="heading-${group.id}">${t(group.titleKey)}<span>${t('ui.works', groupPapers.length)}</span></h3>${articles}</div>`;
-    }).join('') || `<p class="empty-state">${t('ui.empty')}</p>`;
-    document.getElementById('result-count').textContent = t('ui.showing', matches.length, papers.length);
+    if (!canRenderPapers) return;
+    const { html, count } = view.renderPublications(papers, window.VENUE_RANKINGS || {}, { filter, query: search.value, translate: t });
+    paperList.innerHTML = html;
+    document.getElementById('result-count').textContent = t('ui.showing', count, papers.length);
   }
+  document.querySelector('.publication-tools').hidden = !canRenderPapers;
   document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
     filter = button.dataset.filter;
     document.querySelectorAll('[data-filter]').forEach(item => {
@@ -114,17 +57,23 @@
       Number.isSafeInteger(stats.hIndex) && stats.hIndex >= 0 && stats.hIndex <= stats.citations &&
       Number.isFinite(Date.parse(stats.updatedAt));
   const metricsNote = document.getElementById('metrics-note');
-  const metricsNoteDefault = metricsNote.textContent;
+  const staticUpdatedAt = metricsNote.querySelector('time')?.dateTime;
   function renderStats() {
-    if (!validStats) { metricsNote.textContent = metricsNoteDefault; return; }
-    document.getElementById('citation-count').textContent = stats.citations.toLocaleString('en-US');
-    document.getElementById('h-index').textContent = stats.hIndex;
-    const date = new Date(stats.updatedAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', {
+    const useSnapshot = validStats && (!staticUpdatedAt || Date.parse(stats.updatedAt) >= Date.parse(staticUpdatedAt));
+    if (useSnapshot) {
+      document.getElementById('citation-count').textContent = stats.citations.toLocaleString('en-US');
+      document.getElementById('h-index').textContent = stats.hIndex;
+    }
+    const updatedAt = useSnapshot ? stats.updatedAt : staticUpdatedAt;
+    if (!updatedAt) return;
+    const time = document.createElement('time');
+    time.dateTime = updatedAt;
+    time.textContent = new Date(updatedAt).toLocaleDateString(lang === 'zh' ? 'zh-CN' : 'en-US', {
       year: 'numeric', month: lang === 'zh' ? 'long' : 'short', day: 'numeric', timeZone: 'Asia/Shanghai'
     });
-    metricsNote.textContent = t('ui.scholarUpdated', date);
+    metricsNote.replaceChildren(t('ui.scholarUpdated', ''), time);
   }
-  document.getElementById('works-count').textContent = papers.length;
+  if (canRenderPapers) document.getElementById('works-count').textContent = papers.length;
   const masthead = document.querySelector('.masthead');
   const toTop = document.getElementById('to-top');
   function updateChrome() {
