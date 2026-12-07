@@ -186,8 +186,6 @@ section { margin: 0 0 56px; scroll-margin-top: 28px; }
 .role { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 1px 10px; margin: 2px 0 8px; }
 .role::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--clay); box-shadow: 0 0 0 3px color-mix(in srgb, var(--clay) 25%, transparent); }
 .affiliation { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; margin: 0; font-weight: 500; }
-.visiting { display: flex; gap: 7px; font-size: 13px; line-height: 1.5; color: var(--accent); font-weight: 550; margin: 6px 0 0; }
-.visiting::before { content: "✈"; font-size: 12px; }
 .location { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
 .location svg { width: 14px; height: 14px; }
 .profile-links { margin: 18px 0 16px; display: flex; flex-direction: column; gap: 2px; padding-top: 14px; border-top: 1px dashed var(--line); }
