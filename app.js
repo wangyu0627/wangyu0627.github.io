@@ -47,7 +47,7 @@
         return isSelf ? `<strong>${escape(author)}</strong>` : escape(author);
       }).join(', ');
       const titleURL = paper.paper || scholarURL(paper);
-      return `${yearHeading}<article class="paper ${paper.status}" id="paper-${paper.id}">
+      return `${yearHeading}<article class="paper ${paper.status}${isLead(paper) ? ' lead' : ''}" id="paper-${paper.id}">
         <div class="paper-venue"><span class="venue-badge">${escape(paper.venue)}</span><span class="paper-year">${paper.year}</span></div>
         <div><h5 class="paper-title">${link(titleURL, escape(paper.title))}</h5><p class="authors">${authors}</p>
           <p class="publication-venue">${escape(paper.publication)} · ${paper.year}${rankingBadge(paper)}</p>
@@ -95,7 +95,36 @@
     document.getElementById('metrics-note').textContent = `Google Scholar · Updated ${date}`;
   }
   document.getElementById('works-count').textContent = papers.length;
-  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { updateNav(); ticking = false; }); ticking = true; } }, {passive:true});
+  const masthead = document.querySelector('.masthead');
+  const toTop = document.getElementById('to-top');
+  function updateChrome() {
+    const y = window.scrollY;
+    masthead.classList.toggle('scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('visible', y > 640);
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { updateNav(); updateChrome(); ticking = false; }); ticking = true; } }, {passive:true});
+
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeColor = theme => theme === 'dark' ? '#191917' : '#faf9f5';
+  function applyTheme(theme, persist) {
+    root.dataset.theme = theme;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => meta.setAttribute('content', themeColor(theme)));
+    if (themeToggle) themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    if (persist) { try { localStorage.setItem('theme', theme); } catch (error) { /* storage unavailable */ } }
+  }
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
+  if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+
+  const revealTargets = document.querySelectorAll('main section, .profile-card');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+    }), {rootMargin: '0px 0px -8% 0px'});
+    revealTargets.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+  }
+
   renderPapers();
   updateNav();
+  updateChrome();
 })();
