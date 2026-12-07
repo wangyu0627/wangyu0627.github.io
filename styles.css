@@ -188,7 +188,6 @@ section { margin: 0 0 56px; scroll-margin-top: 28px; }
 .affiliation { font-size: 14.5px; color: var(--ink-2); line-height: 1.55; margin: 0; font-weight: 500; }
 .visiting { display: flex; gap: 7px; font-size: 13px; line-height: 1.5; color: var(--accent); font-weight: 550; margin: 6px 0 0; }
 .visiting::before { content: "✈"; font-size: 12px; }
-.education-list article.current { border-color: var(--accent-line); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%); }
 .location { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; margin: 6px 0 0; }
 .location svg { width: 14px; height: 14px; }
 .profile-links { margin: 18px 0 16px; display: flex; flex-direction: column; gap: 2px; padding-top: 14px; border-top: 1px dashed var(--line); }
@@ -327,14 +326,37 @@ section { margin: 0 0 56px; scroll-margin-top: 28px; }
 .first-label { font-size: 10.5px; font-weight: 650; letter-spacing: .6px; color: var(--accent); margin-left: auto; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--accent-line); line-height: 1.4; }
 .empty-state { padding: 34px 20px; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius); font-size: 15px; color: var(--muted); text-align: center; }
 
-/* ---------- Education timeline ---------- */
+/* ---------- Education & experience timeline ---------- */
 .education-list { position: relative; }
-.education-list article {
-  display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 18px 20px; margin-bottom: 12px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+.education-list:has(article + article)::before {
+  content: ""; position: absolute; left: 50px; top: 40px; bottom: 40px; width: 2px; border-radius: 2px;
+  background: linear-gradient(var(--accent-line), var(--line));
 }
-.education-time { font-size: 12.5px; font-weight: 600; color: var(--accent); padding-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: .2px; }
-.education-list h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.education-list article {
+  position: relative; display: grid; grid-template-columns: 60px 1fr; gap: 18px; align-items: start;
+  padding: 18px 20px; margin-bottom: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+}
+.education-list article:hover { transform: translateY(-2px); border-color: var(--accent-line); box-shadow: var(--shadow); }
+.org-logo {
+  width: 60px; height: 60px; padding: 6px; border-radius: 14px; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .45);
+}
+.org-logo img { width: 100%; height: 100%; object-fit: contain; }
+.org-body { min-width: 0; }
+.org-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 4px; }
+.education-time {
+  font-size: 12px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .2px;
+  white-space: nowrap; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line);
+}
+.education-list article.current { border-color: var(--accent-line); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%); }
+.education-list article.current .education-time { background: var(--accent-soft); border-color: var(--accent-line); }
+.education-list article.current .education-time::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px; vertical-align: 1px;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-line);
+}
+.education-list h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin: 0; }
 .education-list p { font-size: 14px; margin: 0; line-height: 1.8; }
 
 /* ---------- Honors ---------- */
@@ -441,8 +463,10 @@ footer a { margin-left: auto; }
   .authors { font-size: 12.5px; }
   .publication-venue { font-size: 12px; }
   .first-label { margin-left: 0; font-size: 9.5px; }
-  .education-list article { display: block; padding: 16px; }
-  .education-time { margin-bottom: 4px; }
+  .education-list article { grid-template-columns: 44px 1fr; gap: 12px; padding: 16px; }
+  .education-list:has(article + article)::before { left: 37px; top: 34px; bottom: 34px; }
+  .org-logo { width: 44px; height: 44px; padding: 4px; border-radius: 11px; }
+  .education-list h3 { font-size: 16.5px; }
   .education-list p { font-size: 13.5px; }
   .award-list li { font-size: 13.5px; grid-template-columns: 20px 44px 1fr; gap: 8px; padding: 10px 12px; }
   section { margin-bottom: 44px; }
