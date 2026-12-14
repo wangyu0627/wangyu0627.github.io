@@ -1,6 +1,6 @@
 // Last successful Google Scholar snapshot. Updated by scripts/update-scholar-stats.mjs.
 window.SCHOLAR_STATS = {
-  "citations": 312,
+  "citations": 321,
   "hIndex": 9,
-  "updatedAt": "2026-12-07T15:33:05.090Z"
+  "updatedAt": "2026-12-14T01:53:05.437Z"
 };
