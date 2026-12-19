@@ -46,6 +46,7 @@
 
     'news.title': '动态',
     'news.caption': '近期亮点',
+    'news.memopsd': `发布预印本 ${ext('https://arxiv.org/abs/2612.28748', 'MemOPSD')}，从数据视角研究生成式推荐何时应泛化、何时应记忆。`,
     'news.1': '我们团队在 TAAC–KDD Cup 腾讯 Uni-Rec 挑战赛学术赛道中排名 <strong>22 / 1,873</strong>。',
     'news.2': `${ext('https://arxiv.org/abs/2511.18740', 'HaNoRec')} 被 <strong>SIGIR 2026</strong> 接收；合作论文 ${ext('https://arxiv.org/abs/2512.00679', 'ProEx')} 被 <strong>KDD 2026</strong> 接收，VC-Soup 被 <strong>WWW 2026</strong> 接收。`,
     'news.3': `发布预印本 ${ext('https://arxiv.org/abs/2603.06243', 'MLLMRec-R1')}，研究多模态序列推荐中的推理能力。`,
